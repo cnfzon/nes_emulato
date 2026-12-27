@@ -145,4 +145,9 @@ feature，如果在同一次 cargo 呼叫中一起建置整個 workspace，`nes-
   涉及著作權問題。`.gitignore` 已經排除 `*.nes` 與 `roms/`。如果要在本機測試
   （例如 `nes-test nestest`/`blargg`），請把 ROM 放在被排除的資料夾裡，見
   [`crates/nes-test/README.md`](crates/nes-test/README.md)。
-- 尚未選定授權條款，見 [`ATTRIBUTION.md`](ATTRIBUTION.md) 的「授權」一節。
+
+## 授權
+
+本專案的程式碼以 MIT 授權釋出，見 [`LICENSE`](LICENSE)。內嵌的 Noto Sans CJK TC 字型不在 MIT 範圍內，
+依 SIL Open Font License 1.1 授權，見 [`crates/nes-app/assets/fonts/OFL.txt`](crates/nes-app/assets/fonts/OFL.txt)。
+第三方來源見 [`ATTRIBUTION.md`](ATTRIBUTION.md)。

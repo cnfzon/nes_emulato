@@ -108,7 +108,9 @@ CPU interrupts、Clock rate 各頁），沒有複製任何教學或其他模擬�
 
 ## 授權
 
-尚未選定授權條款，目前保留所有權利。第三方素材與字型依其各自的授權。
+本專案的程式碼以 MIT 授權釋出，見 [`LICENSE`](LICENSE)。內嵌的 Noto Sans CJK TC 字型不在 MIT 範圍內，
+依 SIL Open Font License 1.1 授權，見 [`crates/nes-app/assets/fonts/OFL.txt`](crates/nes-app/assets/fonts/OFL.txt)。
+第三方來源見本文件各節；第三方素材與字型依其各自的授權。
 
 ## 第三方依賴
 
