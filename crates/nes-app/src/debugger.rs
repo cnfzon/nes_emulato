@@ -545,7 +545,7 @@ fn dmc_section(ui: &mut egui::Ui, d: &DmcDebug) {
     });
 }
 
-/// 音訊緩衝區的填充程度與累計 underrun 次數（報告「作業系統與應用程式的關係」的素材）。
+/// 音訊緩衝區的填充程度與累計 underrun 次數。
 fn audio_section(ui: &mut egui::Ui, audio: &AudioShared) {
     ui.strong("音訊緩衝區");
     if !audio.is_active() {

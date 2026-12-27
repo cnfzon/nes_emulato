@@ -2,8 +2,8 @@
 
 ## 專案簡介
 
-大學「應用軟體設計」課程期末專案：用 Rust 寫的 NES 模擬器，目標是支援
-rollback 連線雙人對戰。課程四大主題與對應模組（精簡版；細節、執行緒模型、
+個人獨立專案：用 Rust 寫的 NES 模擬器，目標是支援
+rollback 連線雙人對戰。系統組成與對應模組（精簡版；細節、執行緒模型、
 決定性規則、rollback 流程見 [`docs/architecture.md`](docs/architecture.md)）：
 
 1. 作業系統與應用程式的關係（多執行緒、檔案 I/O、timing）→ `nes-app` 的 emu 執行緒與 channel / triple buffer、音訊環形緩衝區（`nes-app/src/audio.rs`）
@@ -61,7 +61,7 @@ Workspace：`nes-core`（模擬核心）、`nes-net`、`nes-app`（GUI）、`nes
   **session／規劃器／transport 的所有佇列與緩衝區都必須有固定上限**（`Session::buffer_sizes()` 與 `tests/robustness.rs`
   的洪流測試把上限釘住）；新增任何會隨對方封包成長的容器，必須同時設上限並補進洪流測試的 `BOUNDS`。
   「同一幀不同輸入」的檢查與各佇列的上限都有破壞性測試（暫時移除檢查，對應測試必須失敗），改動這些邏輯後要重做。
-- 統計 CSV 的欄位名稱與單位（`nes-net/src/statslog.rs` 的 `CSV_HEADER`、`METRICS`）是期末報告數據的介面：
+- 統計 CSV 的欄位名稱與單位（`nes-net/src/statslog.rs` 的 `CSV_HEADER`、`METRICS`）是實測數據的介面：
   改欄位要同步更新 `docs/architecture.md` §21、`docs/manual-test-phase4d.md` 與往返測試。
 - `nes-core` 新增「不改變模擬行為」的 API（例如 `Nes::copy_state_from`）不需遞增 `CORE_BEHAVIOR_VERSION`，
   但複製狀態的實作必須用不含 `..` 的完整解構（新增欄位時編譯器強迫決定複製或排除），並有還原等價測試。

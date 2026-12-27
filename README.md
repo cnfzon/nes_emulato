@@ -1,10 +1,9 @@
 # nes-netplay
 
-一個用 Rust 寫的 NES 模擬器，目標是支援「rollback 連線雙人對戰」。這是大學
-「應用軟體設計」課程的期末專案，涵蓋作業系統（多執行緒／timing）、視窗環境
-（egui GUI）、網路環境（UDP rollback netplay）、以及整合設計四大主題。
+一個用 Rust 寫的 NES 模擬器，目標是支援「rollback 連線雙人對戰」。這是個人獨立開發的專案，
+涵蓋模擬核心、多執行緒與固定步進的時序控制、桌面 GUI（egui），以及 UDP rollback 連線。
 
-> **目前狀態：Phase 3.5（APU 與音訊輸出；模擬核心正式凍結）。** CPU 通過 nestest（8991
+> **目前狀態：Phase 4d（rollback 連線與連線大廳已完成；模擬核心自 Phase 3.5 起凍結）。** CPU 通過 nestest（8991
 > 行逐指令比對，含 `--strict`）與 SingleStepTests 回歸閘門；PPU 以 scanline 為單位渲染
 > （含 loopy 捲動、精靈、8×16、sprite 0 hit、NMI）；**APU 五個聲道、frame counter、frame／DMC IRQ、
 > DMC 抓取樣本暫停 CPU 都已實作**（blargg 的 `apu_test`、`blargg_apu_2005.07.30`、`apu_reset` 全數通過），
@@ -12,7 +11,7 @@
 > （NROM）、1（MMC1）、2（UxROM）、3（CNROM）。CPU 與 PPU 的時序模型（instruction-level + 分段
 > catch-up）已定案，存檔開頭有 magic 與兩個版本號（格式、模擬行為）——之後任何會改變模擬結果的修改都必須
 > 遞增 `CORE_BEHAVIOR_VERSION`，規則見 [`docs/architecture.md`](docs/architecture.md) §13–§17。
-> **尚未以真實遊戲驗證**（尤其是聲音要用耳朵確認），手動測試清單見
+> **已用雙人遊戲 Spacegulls 實測：單機遊玩的畫面與聲音正常，本機開兩個視窗連線時兩端同步**。手動測試清單見
 > [`docs/manual-test-phase2.md`](docs/manual-test-phase2.md)、
 > [`docs/manual-test-phase3.md`](docs/manual-test-phase3.md)、
 > [`docs/manual-test-phase3_5.md`](docs/manual-test-phase3_5.md)。
@@ -30,6 +29,12 @@
 > 中斷），每場自動錄成 replay。正確性歸約到 4a 的 replay：連線兩端的指紋逐幀相同，且等於「雙方輸入合併後離線重播」。
 > `nes-core` **完全沒有修改**（`CORE_BEHAVIOR_VERSION` 仍是 3）。規格與實測見 `docs/architecture.md` §19，需要兩台
 > 電腦確認的項目見 [`docs/manual-test-phase4b.md`](docs/manual-test-phase4b.md)。
+>
+> **Phase 4c（Rollback 連線）**：本地輸入立即套用、對方輸入先用預測值；真實輸入到達且與預測不同時，還原快照並重跑到
+> 目前幀（預測視窗 K 預設 8）。另有時間同步（領先的一方自動放慢）與 Reset 同步（任一方按下，雙方在同一幀 reset）。
+> 模擬 10% 丟包、單程延遲 100 ms、抖動 ±30 ms 時，rollback 平均 59.7 FPS，lockstep 為 23.8 FPS。規格與實測見
+> [`docs/architecture.md`](docs/architecture.md) §20，手動測試清單見
+> [`docs/manual-test-phase4c.md`](docs/manual-test-phase4c.md)。
 
 > **Phase 4d（連線 UI、強健性與實機測試工具）**：`Netplay → 連線大廳…`（本機區網 IP、建立房間／加入房間、最近連線、
 > 握手狀態與取消、Host 等待 10 秒的防火牆提示、房間已滿的拒絕）；遊戲中 **F3** 統計疊加層（ping、rollback、預測準確率、
@@ -53,7 +58,7 @@ nes-netplay/
 │   ├── nes-app/    eframe GUI 前端（UI 執行緒 + Emu 執行緒）
 │   └── nes-test/   命令列測試／除錯工具（iNES header 解析、nestest/blargg）
 └── docs/
-    └── architecture.md   架構文件（課程主題對應表、執行緒模型、rollback 流程）
+    └── architecture.md   架構文件（模組對應表、執行緒模型、rollback 流程）
 ```
 
 ## 建置方式
@@ -140,4 +145,4 @@ feature，如果在同一次 cargo 呼叫中一起建置整個 workspace，`nes-
   涉及著作權問題。`.gitignore` 已經排除 `*.nes` 與 `roms/`。如果要在本機測試
   （例如 `nes-test nestest`/`blargg`），請把 ROM 放在被排除的資料夾裡，見
   [`crates/nes-test/README.md`](crates/nes-test/README.md)。
-- 授權條款尚未決定，見 [`ATTRIBUTION.md`](ATTRIBUTION.md) 的 TODO。
+- 尚未選定授權條款，見 [`ATTRIBUTION.md`](ATTRIBUTION.md) 的「授權」一節。

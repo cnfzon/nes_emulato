@@ -1,6 +1,6 @@
 //! `nes-test stats-summary`：讀取一個或多個連線統計 CSV（`nes-app` 每場連線寫出的每秒一筆紀錄，
 //! 欄位與單位見 `nes_net::statslog`），輸出每個指標的平均、最小、p50、p95、最大值的 Markdown 表格，
-//! 可以直接貼進期末報告。多個檔案（例如有線／Wi-Fi × lockstep／rollback 四場）合成**一張表**，
+//! 可以直接貼進實測紀錄。多個檔案（例如有線／Wi-Fi × lockstep／rollback 四場）合成**一張表**，
 //! 每個檔案的每個指標一列。
 //!
 //! 百分位數用最近排名法（nearest-rank）；空的欄位（例如 lockstep 沒有 rollback 欄位、還沒量到的 ping）

@@ -12,7 +12,7 @@ version = "0.1.0"
 edition = "2024"
 authors = ["cnfzon"]
 license = "TODO"
-repository = "TODO"
+repository = "https://github.com/cnfzon/nes_emulato"
 publish = false
 
 [workspace.dependencies]

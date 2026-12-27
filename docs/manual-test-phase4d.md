@@ -92,7 +92,7 @@ target\release\nes-app.exe
 | E6 | 關閉視窗 → 直接關掉 B 的 nes-app（連線中） | A 在約 0.5 秒內收到「對方已中斷連線」（B 關閉前會送出 Disconnect） |
 | E7 | 強制結束 B 的行程（工作管理員「結束工作」）——**沒有機會送 Disconnect** | A 約 **5 秒**後顯示「連線中斷：超過 5 秒沒有收到對方的任何封包」（Windows 上對已關閉的 port 送封包會收到 ICMP，程式會略過它，仍靠逾時發現） |
 
-## F. 實機數據收集（期末報告用）
+## F. 實機數據收集
 
 **目標：兩台電腦分別以「有線」與「Wi-Fi」連線，lockstep 與 rollback 各玩 10 分鐘，共四場。**
 
@@ -124,13 +124,13 @@ target\release\nes-test.exe stats-summary ^
 ```
 
 輸出是一張 Markdown 表：每個檔案的每個指標一列，欄位 `檔案 | 模式 | 秒數 | 指標 | 單位 | 樣本 | 平均 | 最小 | p50 | p95 | 最大`，
-可以直接貼進報告。只看幾個指標：`--metrics ping_ms,fps,stalls,stall_ms,send_bytes_per_s,recv_bytes_per_s`。
+可以直接貼進實測紀錄。只看幾個指標：`--metrics ping_ms,fps,stalls,stall_ms,send_bytes_per_s,recv_bytes_per_s`。
 
 | 預期結果 | 說明 |
 |---|---|
 | 每個檔案約 600 秒（樣本約 600） | 每秒一筆；`秒數` 欄是最後一筆的 `time_s` |
 | lockstep 的檔案**沒有** `rollbacks`、`resim_*`、`frame_advantage`、`prediction_accuracy_pct` 列 | 這些欄位在 lockstep 是空的，不計入樣本 |
-| `ping_ms`：有線通常個位數 ms，Wi-Fi 較大且 p95／最大明顯高於 p50 | 這是報告的重點：抖動 |
+| `ping_ms`：有線通常個位數 ms，Wi-Fi 較大且 p95／最大明顯高於 p50 | 這是實測紀錄的重點：抖動 |
 | `fps` 平均約 60；lockstep 的 stall 多時 `fps` 的最小值與 p5 會低於 60 | rollback 的 `fps` 是「已確認幀」的速率，較接近 60 |
 | 欄位單位：`stalls`、`rollbacks`、`audio_underruns` 是**這一秒內的次數**；`stall_ms` 是這一秒內的毫秒數；頻寬是位元組／秒（UDP payload，不含 28 位元組的標頭） | 單位在表格的「單位」欄 |
 
@@ -159,7 +159,7 @@ target\release\nes-test.exe replay verify Spacegulls-1.1.nes netplay-<秒>-p2-<R
 | 兩個都印出通過（結束碼 0） | replay 從開機依雙方合併後的輸入重播，每個檢查點的行為指紋都相符——這證明「10 分鐘的對戰中，任何一幀雙方的模擬都沒有分歧」 |
 | 若因為斷線（E4／E7 那種）而不是正常結束，兩份 replay 可能差幾幀、雜湊不同 | 各自仍應通過 `replay verify` |
 
-把 F1 的表、F2 的雜湊與 verify 結果、四場的環境記錄與摘要視窗截圖，一起放進報告的「實機測試」一節。
+把 F1 的表、F2 的雜湊與 verify 結果、四場的環境記錄與摘要視窗截圖，一起放進實測紀錄的「實機測試」一節。
 
 ## G. 其他（快速確認）
 

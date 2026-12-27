@@ -2,7 +2,7 @@
 //!
 //! **純資料處理**：不做 I/O、不讀系統時間。`nes-app` 的 emu 執行緒把 [`crate::session::Event::Stats`] 餵給
 //! [`StatsRecorder`]、把 [`StatsRow::to_csv_line`] 寫進檔案；`nes-test stats-summary` 用 [`parse_csv`] 與
-//! [`summarize`] 讀回來整理成表（期末報告的實機數據）。測試用虛擬時鐘，往返（寫出 → 解析 → 摘要）完全可重現。
+//! [`summarize`] 讀回來整理成表（實測紀錄的實機數據）。測試用虛擬時鐘，往返（寫出 → 解析 → 摘要）完全可重現。
 //!
 //! # 欄位（名稱帶單位；「每秒」欄位是**這一秒內**的值，不是累計）
 //!
